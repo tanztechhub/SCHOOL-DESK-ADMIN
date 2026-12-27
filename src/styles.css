@@ -301,7 +301,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-.institution-feature button:not(.secondary):not(.text-button):not(.install-button) {
+.institution-feature button:not(.secondary):not(.text-button) {
   background: var(--green);
   color: white;
   border-radius: 8px;
@@ -2044,34 +2044,69 @@ footer {
   height: 100%;
   object-fit: contain;
 }
-/* "Install app" (components/InstallButton.tsx): shown only when the browser can install the app. */
-.install-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  padding: 7px 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #ffffff;
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 600;
+/* Floating "Install app" button (components/InstallButton.tsx), bottom-right on every page. */
+.install-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+.install-fab-button {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 0;
   cursor: pointer;
+  background: var(--green);
+  color: #ffffff;
+  box-shadow: 0 10px 26px #0c493c33;
 }
-.install-hint {
-  font-size: 12px;
+.install-fab-button:hover {
+  background: #065f4c;
+}
+.install-fab-close {
+  position: absolute;
+  right: -4px;
+  bottom: 36px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: #ffffff;
   color: var(--muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #0c493c33;
 }
-.entry-install {
-  margin-top: 18px;
+.install-fab-close:hover {
+  color: var(--ink);
 }
-.sidebar-install {
-  margin: auto 12px 0;
-  background: transparent;
-  border-color: #ffffff33;
-  color: #f2faf5;
+.install-tip {
+  max-width: 230px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 10px 26px #0c493c33;
 }
-.sidebar-install + .control-sidebar-footer {
-  margin-top: 0;
+@media (max-width: 760px) {
+  .install-fab {
+    right: 14px;
+    bottom: 14px;
+  }
 }
+

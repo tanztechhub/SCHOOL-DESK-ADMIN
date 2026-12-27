@@ -1,6 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Brand } from "./components/Brand";
-import { InstallButton } from "./components/InstallButton";
 import { Platform, platformTabNames } from "./features/Platform";
 import { AccountRecovery } from "./features/AccountRecovery";
 import { request, errorMessage, type Session } from "./lib/api";
@@ -126,7 +125,6 @@ export default function App() {
             </button>
           </form>
           <AccountRecovery />
-          <InstallButton className="entry-install" />
         </section>
       </main>
     );
