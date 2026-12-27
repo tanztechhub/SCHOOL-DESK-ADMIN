@@ -255,9 +255,6 @@ export function CommercialRecords({
                       <>
                         {r.paid_minor !== r.amount_minor &&
                           button("Record payment", "payment.record", r)}
-                        {r.paid_minor === r.amount_minor &&
-                          !r.licence_redeemed &&
-                          button("Issue / reissue licence", "licence.issue", r)}
                         {r.paid_minor === "0" &&
                           !r.licence_redeemed &&
                           button("Void invoice", "invoice.void", r)}

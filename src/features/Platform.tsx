@@ -44,7 +44,6 @@ type Command = {
 export const platformTabNames: Record<string, string> = {
   monitoring: "Monitoring",
   institutions: "Tenants",
-  onboardings: "Owner activations",
   plans: "Plans",
   subscriptions: "Subscriptions",
   invoices: "Invoices",
@@ -68,7 +67,6 @@ export function Platform({
     [refresh, setRefresh] = useState(0),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
-    [secret, setSecret] = useState(""),
     [licenceSecret, setLicenceSecret] = useState(""),
     [notice, setNotice] = useState(""),
     [editor, setEditor] = useState<{
@@ -111,7 +109,6 @@ export function Platform({
   function deny() {
     setData(null);
     setEditor(null);
-    setSecret("");
     setLicenceSecret("");
     setPending(null);
     onAccessDenied();
@@ -150,7 +147,6 @@ export function Platform({
     const offline = () => {
       if (section === "monitoring") return;
       setData(null);
-      setSecret("");
       setLicenceSecret("");
       setEditor(null);
       setPending(null);
@@ -165,17 +161,15 @@ export function Platform({
     setPending(body);
     try {
       const r = await request<{
-        activationToken?: string;
         licenceKey?: string;
         replayed?: boolean;
       }>("/admin/platform/commands", { method: "POST", body, csrf });
       setPending(null);
       setEditor(null);
-      setSecret(r.activationToken ?? "");
       setLicenceSecret(r.licenceKey ?? "");
       setNotice(
         r.replayed
-          ? "Request confirmed from its stored receipt. Activation secrets are returned only once; reissue if needed."
+          ? "Request confirmed from its stored receipt. Licence keys are returned only once."
           : "Change confirmed by the server.",
       );
       setRefresh((x) => x + 1);
@@ -225,14 +219,7 @@ export function Platform({
                 version: editor.version ?? 0,
                 reason: form.get("reason"),
               }
-            : editor.action === "onboarding.create"
-              ? {
-                  schoolName: form.get("schoolName"),
-                  ownerEmail: form.get("ownerEmail"),
-                  verified: form.get("verified") === "on",
-                  reason: form.get("reason"),
-                }
-              : { version: editor.version, reason: form.get("reason") }),
+            : { version: editor.version, reason: form.get("reason") }),
     });
   }
   function tab(next: string) {
@@ -240,12 +227,10 @@ export function Platform({
     if (mobile) closeMenu();
     setAfter(null);
     setEditor(null);
-    setSecret("");
     setLicenceSecret("");
     setNotice("");
   }
   function open(action: string, r?: Row) {
-    setSecret("");
     setLicenceSecret("");
     setNotice("");
     setError("");
@@ -353,7 +338,6 @@ export function Platform({
                 ["subscriptions", "Subscriptions", "book"],
                 ["invoices", "Invoices", "book"],
                 ["payments", "Payments", "check"],
-                ["licences", "Licences", "shield"],
               ],
             },
             {
@@ -423,20 +407,6 @@ export function Platform({
             {notice}
           </p>
         )}
-        {secret && (
-          <section className="notice">
-            <h2>Private owner activation token</h2>
-            <p>
-              Hand this token to the verified owner through a private channel.
-              It expires in 24 hours. No email has been sent. It will not be
-              shown again after dismissal or reload.
-            </p>
-            <code className="handoff-secret">{secret}</code>
-            <button className="secondary" onClick={() => setSecret("")}>
-              Dismiss owner activation token
-            </button>
-          </section>
-        )}
         {licenceSecret && (
           <section className="notice">
             <h2>Private institution licence key</h2>
@@ -452,15 +422,6 @@ export function Platform({
               Dismiss licence key
             </button>
           </section>
-        )}
-        {section === "onboardings" && (
-          <button
-            className="secondary"
-            disabled={busy || !!pending}
-            onClick={() => open("onboarding.create")}
-          >
-            Create owner activation
-          </button>
         )}
         {section === "plans" && (
           <button
@@ -593,29 +554,6 @@ export function Platform({
                   renewing coverage.
                 </p>
               )}
-              {editor.action === "onboarding.create" && (
-                <>
-                  <label>
-                    Institution name
-                    <input name="schoolName" maxLength={200} required />
-                  </label>
-                  <label>
-                    Owner email
-                    <input
-                      name="ownerEmail"
-                      type="email"
-                      maxLength={254}
-                      autoComplete="off"
-                      required
-                    />
-                  </label>
-                  <label>
-                    <input name="verified" type="checkbox" required /> I
-                    verified the institution and the owner's authority, and will
-                    deliver the token privately.
-                  </label>
-                </>
-              )}
               {editor.action === "institution.suspend" && (
                 <p>
                   Suspension blocks all access to this institution and ends its
@@ -666,9 +604,7 @@ export function Platform({
                     ? "Subscriptions"
                     : section === "institutions"
                       ? "Institutions"
-                      : section === "onboardings"
-                        ? "Owner activations"
-                        : "Platform audit"}
+                      : "Platform audit"}
             </h2>
             <p>Up to 100 records per page.</p>
             {!data.rows.length && <p>No records in this page.</p>}
@@ -724,9 +660,7 @@ export function Platform({
                             : [
                                 "Institution",
                                 "Status",
-                                section === "onboardings"
-                                  ? "Owner / expiry"
-                                  : "Created",
+                                "Created",
                                 "Actions",
                               ]
                       ).map((label) => (
@@ -839,16 +773,7 @@ export function Platform({
                             <td>{r.name ?? r.school_name}</td>
                             <td>{r.status}</td>
                             <td>
-                              {section === "onboardings" ? (
-                                <>
-                                  {r.owner_email}
-                                  <br />
-                                  {r.expires_at &&
-                                    new Date(r.expires_at).toLocaleString()}
-                                </>
-                              ) : (
-                                new Date(r.created_at).toLocaleString()
-                              )}
+                              {new Date(r.created_at).toLocaleString()}
                             </td>
                             <td>
                               {section === "institutions" ? (
@@ -868,25 +793,6 @@ export function Platform({
                                     ? "Suspend institution"
                                     : "Resume institution"}
                                 </button>
-                              ) : r.status === "pending" ? (
-                                <>
-                                  <button
-                                    className="text-button"
-                                    disabled={busy || !!pending}
-                                    onClick={() =>
-                                      open("onboarding.reissue", r)
-                                    }
-                                  >
-                                    Reissue activation
-                                  </button>
-                                  <button
-                                    className="text-button"
-                                    disabled={busy || !!pending}
-                                    onClick={() => open("onboarding.revoke", r)}
-                                  >
-                                    Revoke activation
-                                  </button>
-                                </>
                               ) : null}
                             </td>
                           </>

@@ -83,10 +83,8 @@ export const errorMessage = (error: unknown) =>
   error instanceof ApiError
     ? ({
         INVALID_CREDENTIALS: "The email or password is incorrect.",
-        INVITATION_UNAVAILABLE:
-          "This invitation expired, was revoked or has already been accepted. Ask your administrator to reissue it.",
         RECOVERY_UNAVAILABLE:
-          "This recovery token expired or was already used. Request a new token.",
+          "This recovery code expired or was already used. Request a new code.",
         SHARED_IDENTITY_RECOVERY_REQUIRES_OPERATOR:
           "This identity belongs to more than one institution. Password recovery requires the account owner or platform operator; this institution cannot reset it.",
         STALE_EMPLOYEE:
@@ -94,8 +92,6 @@ export const errorMessage = (error: unknown) =>
         CONFLICT:
           "A record with these details already exists. Refresh and check the employee number or department name.",
         INVALID_DEPARTMENT: "Select an active department in this institution.",
-        EMPLOYEE_ACTIVATION_FIELDS_REQUIRED:
-          "Set the department, job title and employment start date before activation.",
         CANNOT_CHANGE_SELF:
           "You cannot change your own access through employee administration.",
         OWNER_PROTECTED:
@@ -104,7 +100,8 @@ export const errorMessage = (error: unknown) =>
         INVALID_SCOPE:
           "Choose records belonging to this institution and the selected role.",
         MEMBERSHIP_EXISTS:
-          "This identity is already a member. Link its existing institution account instead of accepting another invitation.",
+          "An account with this email already exists in this institution.",
+        PASSWORD_TOO_SHORT: "Enter the password (at least 5 characters).",
         PASSWORD_REQUIRES_12_CHARACTERS:
           "Enter your account password (at least 12 characters).",
         RATE_LIMITED: "Too many sign-in attempts. Please wait a minute.",
@@ -138,10 +135,6 @@ export const errorMessage = (error: unknown) =>
           "Review the form values, including the coverage dates and price.",
         TENANT_SUSPENDED:
           "This institution is suspended. Contact the platform operator.",
-        OWNER_VERIFICATION_REQUIRED:
-          "Verify the owner and institution before issuing activation.",
-        ONBOARDING_EXISTS:
-          "A pending owner activation already exists for this institution and email. Reissue or revoke it first.",
         DATABASE_NOT_CONFIGURED:
           "The school server is not connected to its database. Ask your administrator to finish setup.",
         UNAUTHORIZED: "Your session has ended. Please sign in again.",
@@ -375,7 +368,7 @@ export const errorMessage = (error: unknown) =>
           INVALID_TIMEZONE:
             "Enter a valid timezone, for example Africa/Nairobi.",
           OWNER_PASSWORD_REQUIRED:
-            "Set an initial password of at least 12 characters for this new owner account.",
+            "Set an initial password of at least 5 characters for this new owner account.",
           PLAN_CURRENCY_MISMATCH:
             "Choose an active plan with the same currency as the tenant.",
           STALE_VERSION:

@@ -14,7 +14,7 @@ Bootstrap a platform operator privately using npm.cmd run setup:platform from SE
 
 Authorized platform operators open the dashboard immediately after email/password sign-in. Authenticator enrollment and verification are not required for control-panel access. Local messages are captured only in SERVER's private CLI inbox; no external email is sent. See [Web 12 security and recovery](../docs/WEB-12-SECURITY.md).
 
-Implemented: owner activation issuance/reissue/revocation, tenant suspension/resumption, platform audit, versioned plans, subscription coverage, immutable subscription invoices, manual payments/reversals and single-use licence keys. Platform authority does not grant access to institution records without a separate membership.
+Implemented: tenant creation and suspension/resumption, platform audit, versioned plans, subscription coverage, immutable subscription invoices and manual payments/reversals. Each tenant has an automatically generated permanent licence identifier in its profile. Platform authority does not grant access to institution records without a separate membership.
 
 Monitoring is the default signed-in view: summary counts, exact per-currency billing totals, a searchable/filterable tenant directory and institution details with linked onboarding, billing, licence and platform activity histories. Reads recheck current operator authority and clear on connection loss. See [Web 11](../docs/WEB-11-MONITORING.md).
 
@@ -25,7 +25,7 @@ Platform operators can create/version plans and assign, renew or cancel institut
 
 ## Billing and licences
 
-In Subscriptions, choose Issue invoice for an institution; then use Invoices to record verified manual payments and issue a settled invoice's private key. Institution owners redeem through REACT. Payments supports reversals, and Licences supports unused-key revocation. See [Web 10 workflow and correction rules](../docs/WEB-10-BILLING-LICENCES.md). No payment provider or money transfer is implemented.
+Manage coverage directly in Subscriptions. Invoices and Payments retain billing history and verified manual payments; recording a payment alone does not extend coverage. Clients never redeem keys. Permanent tenant keys are visible only in ADMIN > Tenants > profile and cannot be edited. See [Internal tenant licensing](../docs/INTERNAL-TENANT-LICENSING.md).
 
 
 Control-panel navigation uses a grouped sidebar. Collapse it to icons on desktop; use Navigation to open the mobile drawer. Escape or the backdrop closes the drawer, and selecting a destination closes it automatically. Navigation state stays in memory.

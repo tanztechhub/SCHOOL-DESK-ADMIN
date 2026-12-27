@@ -14,6 +14,7 @@ type Tenant = {
   profile_version: number;
   status: string;
   lifecycle_version: number;
+  licence_key: string;
   plan_name: string | null;
   billing_status: string;
   ends_at: string | null;
@@ -75,7 +76,7 @@ export function Tenants({
   }
   useEffect(() => {
     const c = new AbortController();
-    const signal=AbortSignal.any([c.signal,AbortSignal.timeout(15000)]);
+    const signal = AbortSignal.any([c.signal, AbortSignal.timeout(15000)]);
     setBusy(true);
     void Promise.all([
       load(undefined, signal),
@@ -405,6 +406,7 @@ export function Tenants({
             <dl className="tenant-profile">
               {[
                 ["Access", detail.status === "active" ? "Active" : "Blocked"],
+                ["Licence key (permanent)", detail.licence_key],
                 ["Plan", detail.plan_name ?? "No plan"],
                 ["Subscription", detail.billing_status],
                 [
@@ -421,8 +423,9 @@ export function Tenants({
               ))}
             </dl>
             <p className="muted">
-              Manage plan renewals and licence keys in Subscriptions and
-              Licences.
+              Manage coverage and renewals in Subscriptions. The licence key is
+              generated automatically and cannot be edited. Clients never need
+              to enter it.
             </p>
           </section>
         </>
@@ -591,7 +594,7 @@ export function Tenants({
                         name="password"
                         type="password"
                         autoComplete="new-password"
-                        minLength={12}
+                        minLength={5}
                       />
                     </label>
                     <p className="muted">

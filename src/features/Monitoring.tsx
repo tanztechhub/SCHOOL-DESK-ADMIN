@@ -32,7 +32,6 @@ type Summary = {
   asOf: string;
   lifecycle: { status: string; count: string }[];
   subscriptions: { status: string; count: string }[];
-  onboarding: { status: string; count: string }[];
   attention: { expiring_seven_days: string; pending_keys: string };
   money: Money[];
   recent: RecordRow[];
@@ -136,13 +135,6 @@ function Records({ section, rows }: { section: string; rows: RecordRow[] }) {
       ["subject_id", "Subject ID"],
       ["reason", "Reason"],
       ["created_at", "Time"],
-    ],
-    onboardings: [
-      ["id", "Activation ID"],
-      ["owner_email", "Owner email"],
-      ["status", "Status"],
-      ["expires_at", "Expires"],
-      ["created_at", "Created"],
     ],
     invoices: [
       ["id", "Invoice ID"],
@@ -400,21 +392,6 @@ export function Monitoring({
                     <p>No institutions yet.</p>
                   )}
                 </section>
-                <section>
-                  <h3>Owner onboarding</h3>
-                  {summary.onboarding.length ? (
-                    <dl>
-                      {summary.onboarding.map((r) => (
-                        <div key={r.status}>
-                          <dt>{pretty(r.status)}</dt>
-                          <dd>{exact(r.count)}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  ) : (
-                    <p>No owner activations yet.</p>
-                  )}
-                </section>
               </div>
               <MoneyTable rows={summary.money} />
               <p className="muted">
@@ -620,7 +597,6 @@ export function Monitoring({
             >
               {[
                 ["audit", "Activity"],
-                ["onboardings", "Onboarding"],
                 ["invoices", "Invoices"],
                 ["payments", "Payments"],
                 ["licences", "Licences"],
@@ -640,7 +616,7 @@ export function Monitoring({
             </div>
             <p>
               Up to 100 records per page. Activity includes decisions linked to
-              this institution's onboarding, invoices, payments and licences.
+              this institution's invoices, payments and licences.
             </p>
             <Records section={detail.section} rows={detail.rows} />
             {detail.next && (
