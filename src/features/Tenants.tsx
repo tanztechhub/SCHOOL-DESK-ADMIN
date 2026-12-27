@@ -591,7 +591,7 @@ export function Tenants({
                       />
                     </label>
                     <label>
-                      Initial owner password
+                      Contact login password (optional)
                       <input
                         name="password"
                         type="password"
@@ -600,9 +600,10 @@ export function Tenants({
                       />
                     </label>
                     <p className="muted">
-                      The contact email is the owner’s login. Set a password for
-                      a new account. Existing account holders keep their current
-                      password.
+                      Every institution starts with the setup login
+                      systeminit@gmail.com (password 000000) as its owner. Set a
+                      password here only to give the contact email its own
+                      super admin login too.
                     </p>
                   </>
                 )}
