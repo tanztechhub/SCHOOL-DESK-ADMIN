@@ -507,6 +507,15 @@ svg {
   letter-spacing: 1.5px;
   margin-top: 7px;
 }
+/* The icon is navy and teal, so on dark backgrounds it sits on a white tile. */
+.brand.light .brand-icon {
+  background: white;
+  padding: 4px;
+}
+.brand.light .brand-icon img {
+  width: 100%;
+  height: 100%;
+}
 .brand.light {
   color: white;
 }
