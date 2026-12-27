@@ -30,10 +30,12 @@ const suggestion = (name: string) =>
     .split(/\s+/)[0]
     ?.replace(/[^a-z0-9-]/g, "")
     .slice(0, 40) ?? "";
-const tenantUrl = (slug: string) =>
-  ["127.0.0.1", "localhost"].includes(location.hostname)
-    ? `http://${slug}.localhost:5173`
-    : `https://${slug}.scholarmanagement.app`;
+// Schools open the app at <slug>.<domain>. The domain is VITE_TENANT_DOMAIN when set, otherwise
+// the control panel's own domain (admin.example.com → example.com). Locally it is localhost:5173.
+const local = ["127.0.0.1", "localhost"].includes(location.hostname);
+const tenantDomain = import.meta.env.VITE_TENANT_DOMAIN || location.hostname.split(".").slice(1).join(".");
+const tenantHost = (slug: string) => (local ? `${slug}.localhost:5173` : `${slug}.${tenantDomain}`);
+const tenantUrl = (slug: string) => (local ? "http://" : "https://") + tenantHost(slug);
 export function Tenants({
   csrf,
   onAccessDenied,
@@ -345,7 +347,7 @@ export function Tenants({
               <span className="eyebrow">TENANT</span>
               <h2>{detail.name}</h2>
               <p>
-                {detail.slug}.scholarmanagement.app · {detail.contact_email}
+                {tenantHost(detail.slug)} · {detail.contact_email}
               </p>
             </div>
             <a
@@ -496,7 +498,7 @@ export function Tenants({
                       setSlug(e.target.value.toLowerCase());
                     }}
                   />
-                  <small>{slug || "your-tenant"}.scholarmanagement.app</small>
+                  <small>{tenantHost(slug || "your-tenant")}</small>
                 </label>
                 <label>
                   Owner name (optional)

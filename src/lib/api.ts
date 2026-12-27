@@ -41,7 +41,7 @@ export type Workspace = {
   schoolDay: string;
 };
 // The API is its own server. Locally it is http://localhost:3000; a deployed build sets
-// VITE_API_URL (for example https://api.scholarmanagement.app) when it is built.
+// VITE_API_URL (for example https://api.tanzhotelms.com) when it is built.
 const configuredApi = import.meta.env.VITE_API_URL || "http://localhost:3000";
 // Locally the sign-in cookie only travels when the page and the API share a host name,
 // so a page opened on 127.0.0.1 calls the API on that same host.
