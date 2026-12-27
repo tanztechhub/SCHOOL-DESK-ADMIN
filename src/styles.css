@@ -2110,14 +2110,14 @@ footer {
   }
 }
 
-/* Installed app: a grey line under the (white) window title bar, separating it from the app. */
+/* Installed app: a line in the brand colour under the (white) window title bar. */
 @media (display-mode: standalone) {
   body:before {
     content: "";
     position: fixed;
     inset: 0 0 auto;
     height: 2px;
-    background: #b3bbb6;
+    background: var(--green);
     z-index: 2000;
     pointer-events: none;
   }
