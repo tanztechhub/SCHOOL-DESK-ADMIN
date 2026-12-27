@@ -533,7 +533,7 @@ svg {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 0% 100%, #17745c88, transparent 65%);
+  background: transparent;
   pointer-events: none;
 }
 .entry-story > * {
@@ -576,7 +576,7 @@ svg {
   width: 138px;
   height: 138px;
   color: #dbf3dd;
-  background: linear-gradient(145deg, #188467, #0c5e4d);
+  background: #188467;
   box-shadow: 0 20px 60px #002e2677;
   transform: rotate(-9deg);
   border: 1px solid #60a38a55;
