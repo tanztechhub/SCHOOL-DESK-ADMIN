@@ -34,6 +34,7 @@ export function Icon({
       </>
     ),
     menu: <path d="M4 6h16M4 12h16M4 18h16" />,
+    download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
     check: (
       <>
         <circle cx="12" cy="12" r="9" />

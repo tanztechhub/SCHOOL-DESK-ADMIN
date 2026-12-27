@@ -1,5 +1,6 @@
 import { Brand } from "../components/Brand";
 import { Icon } from "../components/Icon";
+import { InstallButton } from "../components/InstallButton";
 import { useEffect, useState, useRef, type FormEvent } from "react";
 import { request, ApiError, errorMessage } from "../lib/api";
 import { Monitoring } from "./Monitoring";
@@ -366,6 +367,7 @@ export function Platform({
             </div>
           ))}
         </nav>
+        <InstallButton className="sidebar-install" />
         <p className="control-sidebar-footer">School Desk control panel</p>
       </aside>
       <section className="panel institution-feature control-content">
