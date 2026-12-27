@@ -600,10 +600,10 @@ export function Tenants({
                       />
                     </label>
                     <p className="muted">
-                      Every institution starts with the setup login
-                      systeminit@gmail.com (password 000000) as its owner. Set a
-                      password here only to give the contact email its own
-                      super admin login too.
+                      Every institution gets its own setup login,
+                      systeminit@gmail.com (password 000000), as its owner. It
+                      belongs to this institution only. Set a password here to
+                      also give the contact email a super admin login here.
                     </p>
                   </>
                 )}
