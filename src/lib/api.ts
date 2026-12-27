@@ -40,6 +40,21 @@ export type Workspace = {
   asOf: string;
   schoolDay: string;
 };
+// The API is its own server. Locally it is http://localhost:3000; a deployed build sets
+// VITE_API_URL (for example https://api.scholarmanagement.app) when it is built.
+const configuredApi = import.meta.env.VITE_API_URL || "http://localhost:3000";
+// Locally the sign-in cookie only travels when the page and the API share a host name,
+// so a page opened on 127.0.0.1 calls the API on that same host.
+function apiBase(configured: string) {
+  const url = new URL(configured),
+    page = window.location.hostname,
+    local = (host: string) =>
+      host === "localhost" || host === "127.0.0.1" || host.endsWith(".localhost");
+  if (local(url.hostname) && local(page)) url.hostname = page;
+  return url.href.replace(/\/+$/, "");
+}
+export const API_URL = apiBase(configuredApi);
+export const apiUrl = (path: string) => API_URL + path;
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -57,9 +72,9 @@ export async function request<T>(
     signal?: AbortSignal;
   } = {},
 ): Promise<T> {
-  const response = await fetch(path, {
+  const response = await fetch(apiUrl(path), {
     method: options.method ?? "GET",
-    credentials: "same-origin",
+    credentials: "include",
     cache: "no-store",
     signal: options.signal ?? AbortSignal.timeout(15000),
     headers: {
