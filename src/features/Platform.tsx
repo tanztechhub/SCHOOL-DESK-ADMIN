@@ -366,7 +366,7 @@ export function Platform({
             </div>
           ))}
         </nav>
-        <p className="control-sidebar-footer">Scholar control panel</p>
+        <p className="control-sidebar-footer">School Desk control panel</p>
       </aside>
       <section className="panel institution-feature control-content">
         {section !== "institutions" && (

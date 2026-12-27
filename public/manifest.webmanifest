@@ -1,7 +1,7 @@
 {
-  "name": "Scholar Control Panel",
-  "short_name": "Scholar Admin",
-  "description": "Scholar platform administration",
+  "name": "School Desk Control Panel",
+  "short_name": "School Desk Admin",
+  "description": "School Desk platform administration",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

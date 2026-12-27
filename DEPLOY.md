@@ -1,6 +1,6 @@
 # Deploying the control panel (Cloudflare)
 
-This repository builds static files only. It talks to the Scholar API (the SERVER repository)
+This repository builds static files only. It talks to the School Desk API (the SERVER repository)
 at the address in `VITE_API_URL`, which is fixed into the build.
 
 | Where | `VITE_API_URL` |

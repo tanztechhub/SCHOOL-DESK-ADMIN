@@ -394,4 +394,4 @@ export const errorMessage = (error: unknown) =>
         } as Record<string, string>
       )[error.code] ??
       "The server could not complete the request. Please try again.")
-    : "Could not reach Scholar. Check your connection and try again.";
+    : "Could not reach School Desk. Check your connection and try again.";

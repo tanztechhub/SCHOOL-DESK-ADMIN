@@ -5,7 +5,7 @@ export function Brand({ light = false }: { light?: boolean }) {
         <img src="/scholar-icon.png" alt="" width={45} height={45} />
       </span>
       <span>
-        scholar<span className="brand-caption">INSTITUTION MANAGEMENT</span>
+        school desk<span className="brand-caption">SCHOOL MANAGEMENT BY TANZ</span>
       </span>
     </div>
   );

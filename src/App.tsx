@@ -85,7 +85,7 @@ export default function App() {
         <Brand />
         <section className="panel institution-feature platform-signin">
           <nav className="control-breadcrumb" aria-label="Current section">
-            <span>Scholar control panel</span>
+            <span>School Desk control panel</span>
             <span aria-hidden="true">/</span>
             <strong aria-current="page">{platformTabNames[section]}</strong>
           </nav>
@@ -131,7 +131,7 @@ export default function App() {
   return (
     <main className="platform-shell platform-app">
       <header className="platform-header">
-        <span className="eyebrow">SCHOLAR CONTROL PANEL</span>
+        <span className="eyebrow">SCHOOL DESK CONTROL PANEL</span>
         <div>
           <span>{session.user?.name}</span>
           <button className="secondary" disabled={busy} onClick={logout}>
